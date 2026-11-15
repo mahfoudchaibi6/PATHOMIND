@@ -21,10 +21,10 @@ export const OFFRES = [
     id: 'essentiel',
     nom: 'Essentiel',
     accroche: 'Pour démarrer, en solo',
-    pour: '1 pathologiste, labo récent ou de petite taille',
-    mensuel: 18000,
-    annuel: 180000,
-    miseEnService: 50000,
+    pour: '1 pathologiste, jusqu\'à 3 000 dossiers/an',
+    mensuel: 20000,
+    annuel: 200000,
+    miseEnService: 60000,
     miseEnServiceNote: '',
     postes: 'Jusqu\'à 5 postes',
     intro: '',
@@ -46,10 +46,10 @@ export const OFFRES = [
     recommandee: true,
     badge: 'Recommandée',
     accroche: 'Pour les laboratoires établis',
-    pour: '2 à 4 pathologistes',
-    mensuel: 25000,
-    annuel: 250000,
-    miseEnService: 70000,
+    pour: '2 à 4 pathologistes, jusqu\'à 8 000 dossiers/an',
+    mensuel: 35000,
+    annuel: 350000,
+    miseEnService: 90000,
     miseEnServiceNote: '',
     postes: 'Jusqu\'à 12 postes',
     intro: 'Tout Essentiel, plus :',
@@ -68,10 +68,10 @@ export const OFFRES = [
     id: 'serenite',
     nom: 'Sérénité',
     accroche: 'Vous ne vous occupez de rien',
-    pour: 'les laboratoires qui veulent un service clé en main',
-    mensuel: 40000,
-    annuel: 400000,
-    miseEnService: 120000,
+    pour: 'les gros laboratoires qui veulent un service clé en main, dossiers illimités',
+    mensuel: 55000,
+    annuel: 550000,
+    miseEnService: 150000,
     miseEnServiceNote: 'boîtier PathoMind compris',
     postes: 'Postes illimités',
     intro: 'Tout Cabinet, plus :',
@@ -80,6 +80,7 @@ export const OFFRES = [
       'Boîtier PathoMind fourni avec onduleur et disque de sauvegarde',
       'Boîtier remplacé sous 72 h en cas de panne',
       'Reprise de l\'historique incluse',
+      'Intervention sur site',
       'Visite sur place chaque trimestre',
       'Support prioritaire + téléphone direct',
     ],
@@ -88,7 +89,7 @@ export const OFFRES = [
   },
 ]
 
-export const ANNUEL_MENTION = '2 mois offerts'
+export const ANNUEL_MENTION = '10 mois payés pour 12'
 
 export const INSTITUTION = {
   nom: 'Institution (sur devis)',
@@ -96,8 +97,9 @@ export const INSTITUTION = {
 }
 
 export const MENTIONS = [
-  'Engagement 12 mois, puis résiliable avec un mois de préavis. Prix garantis 24 mois.',
   'Changement d\'offre possible à tout moment.',
+  'Dépassement du volume inclus : passage à l\'offre supérieure à la date anniversaire du contrat.',
+  'Modules complémentaires à venir (statistiques et registre des cancers, aide au diagnostic) : bientôt disponibles.',
   'Vos données vous appartiennent : export complet à tout moment, même en fin de contrat.',
 ]
 
@@ -120,6 +122,7 @@ export const PANNE = ['restauration sur un autre PC', 'restauration sous 48 h', 
 
 export const COMPARATIF = [
   ['Pathologistes', ['1', '2 à 4', 'sans limite']],
+  ['Dossiers par an', ['jusqu\'à 3 000', 'jusqu\'à 8 000', 'illimités']],
   ['Postes connectés', ['5', '12', 'illimité']],
   ['Serveur', ['PC du labo', 'PC du labo ou boîtier acheté', 'boîtier fourni']],
   ['Onduleur et disque de sauvegarde', [false, false, true]],
