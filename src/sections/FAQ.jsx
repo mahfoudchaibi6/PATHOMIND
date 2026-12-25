@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { SectionHeading, Stagger } from '../components/ui'
 import { fadeInUp } from '../lib/animations'
 import { TEXT, UPDATES_MODE } from '../lib/site'
-import { INSTITUTION, OFFRES, PILOTE, formatDA } from '../data/offres'
+import { AFFICHER_PRIX, INSTITUTION, OFFRES, PILOTE, formatDA } from '../data/offres'
 
 const [ESSENTIEL, CABINET, SERENITE] = OFFRES
 
@@ -14,7 +14,9 @@ const QUESTIONS = [
   },
   {
     q: 'Combien ça coûte ?',
-    a: `${OFFRES.map((o) => `${o.nom} : ${formatDA(o.mensuel)} / mois (mise en service ${formatDA(o.miseEnService)})`).join(' ; ')}. ${INSTITUTION.texte}`,
+    a: AFFICHER_PRIX
+      ? `${OFFRES.map((o) => `${o.nom} : ${formatDA(o.mensuel)} / mois (mise en service ${formatDA(o.miseEnService)})`).join(' ; ')}. ${INSTITUTION.texte}`
+      : `Nos tarifs sont communiqués sur demande, selon la taille de votre laboratoire : contactez-nous pour recevoir un devis. ${INSTITUTION.texte}`,
   },
   {
     q: 'Que comprend la mise en service ?',

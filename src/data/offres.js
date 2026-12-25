@@ -2,6 +2,10 @@
 // Modifier un prix ici met à jour les cartes, le tableau comparatif, la FAQ et le JSON-LD.
 // Prix en dinars, nombres entiers (ex. 15000). L'affichage « 15 000 DA » est calculé.
 
+// Afficher les prix sur le site (cartes, comparatif, FAQ, JSON-LD).
+// À false, les montants sont masqués et remplacés par « Tarif sur demande ».
+export const AFFICHER_PRIX = false
+
 // ── Programme Centre pilote ──────────────────────────────────────────────
 // Places restantes au programme pilote. À 0, le bandeau disparaît automatiquement.
 export const PILOTE_PLACES_RESTANTES = 3
@@ -133,8 +137,10 @@ export const COMPARATIF = [
   ['Reprise de l\'historique', ['option', 'option', true]],
   ['Formation', ['2 demi-journées', '+ 1 demi-journée/an', '+ 1 visite/trimestre']],
   ['Support', ['WhatsApp, heures ouvrées', 'prioritaire, 4 h', 'prioritaire + téléphone']],
-  ['Mise en service', OFFRES.map((o) => formatDA(o.miseEnService))],
-  ['Abonnement', OFFRES.map((o) => `${formatDA(o.mensuel)}/mois`)],
+  ...(AFFICHER_PRIX ? [
+    ['Mise en service', OFFRES.map((o) => formatDA(o.miseEnService))],
+    ['Abonnement', OFFRES.map((o) => `${formatDA(o.mensuel)}/mois`)],
+  ] : []),
 ]
 
 // ── Configuration minimale du PC serveur (Essentiel et Cabinet) ──────────

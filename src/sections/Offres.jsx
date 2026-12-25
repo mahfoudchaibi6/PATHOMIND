@@ -5,7 +5,7 @@ import { fadeInUp } from '../lib/animations'
 import { contactLink } from '../lib/contact'
 import { whatsappHref } from '../lib/site'
 import {
-  ANNUEL_MENTION, COMPARATIF, CONFIG_MINIMALE, INSTITUTION, MENTIONS, OFFRES, PILOTE, PILOTE_PLACES_RESTANTES, formatDA,
+  AFFICHER_PRIX, ANNUEL_MENTION, COMPARATIF, CONFIG_MINIMALE, INSTITUTION, MENTIONS, OFFRES, PILOTE, PILOTE_PLACES_RESTANTES, formatDA,
 } from '../data/offres'
 
 const muted = 'rgba(255,255,255,.6)'
@@ -18,7 +18,7 @@ const JSON_LD = {
   description: "Logiciel de gestion de laboratoire d'anatomopathologie, installé dans le laboratoire, sans Internet.",
   brand: { '@type': 'Brand', name: 'PathoMind' },
   url: 'https://pathomind.org/#offres',
-  offers: OFFRES.map((o) => ({
+  ...(AFFICHER_PRIX && { offers: OFFRES.map((o) => ({
     '@type': 'Offer',
     name: o.nom,
     price: o.mensuel,
@@ -31,7 +31,7 @@ const JSON_LD = {
       unitCode: 'MON',
       billingDuration: 'P1M',
     },
-  })),
+  })) }),
 }
 
 function Check({ size = 10 }) {
@@ -122,17 +122,25 @@ function Carte({ o, annuel }) {
       <p className="mt-1" style={{ fontSize: '.9375rem', color: '#c4b5fd' }}>{o.accroche}</p>
       <p className="mt-2" style={{ fontSize: '.875rem', lineHeight: 1.6, color: muted }}>Pour : {o.pour}</p>
 
-      <p className="pm-display mt-6" style={{ fontSize: 'clamp(2rem, 4vw, 2.5rem)', lineHeight: 1.1, color: '#fff' }}>
-        {formatDA(annuel ? o.annuel : o.mensuel)}
-        <span style={{ fontSize: '1rem', color: muted }}> / {annuel ? 'an' : 'mois'}</span>
-      </p>
-      <p className="mt-2" style={{ fontSize: '.8125rem', minHeight: '1.3em', color: '#c4b5fd' }}>
-        {annuel ? ANNUEL_MENTION : `ou ${formatDA(o.annuel)} / an`}
-      </p>
-      <p className="mt-4 pt-4" style={{ fontSize: '.9rem', lineHeight: 1.6, color: 'rgba(255,255,255,.85)', borderTop: '1px solid rgba(255,255,255,.08)' }}>
-        Mise en service : <strong style={{ fontWeight: 600 }}>{formatDA(o.miseEnService)}</strong>
-        {o.miseEnServiceNote && <span style={{ color: muted }}>, {o.miseEnServiceNote}</span>}
-      </p>
+      {AFFICHER_PRIX ? (
+        <>
+          <p className="pm-display mt-6" style={{ fontSize: 'clamp(2rem, 4vw, 2.5rem)', lineHeight: 1.1, color: '#fff' }}>
+            {formatDA(annuel ? o.annuel : o.mensuel)}
+            <span style={{ fontSize: '1rem', color: muted }}> / {annuel ? 'an' : 'mois'}</span>
+          </p>
+          <p className="mt-2" style={{ fontSize: '.8125rem', minHeight: '1.3em', color: '#c4b5fd' }}>
+            {annuel ? ANNUEL_MENTION : `ou ${formatDA(o.annuel)} / an`}
+          </p>
+          <p className="mt-4 pt-4" style={{ fontSize: '.9rem', lineHeight: 1.6, color: 'rgba(255,255,255,.85)', borderTop: '1px solid rgba(255,255,255,.08)' }}>
+            Mise en service : <strong style={{ fontWeight: 600 }}>{formatDA(o.miseEnService)}</strong>
+            {o.miseEnServiceNote && <span style={{ color: muted }}>, {o.miseEnServiceNote}</span>}
+          </p>
+        </>
+      ) : (
+        <p className="pm-display mt-6 pb-4" style={{ fontSize: 'clamp(1.5rem, 3vw, 1.85rem)', lineHeight: 1.2, color: '#fff', borderBottom: '1px solid rgba(255,255,255,.08)' }}>
+          Tarif sur demande
+        </p>
+      )}
 
       <div className="mt-6 flex-1">
         {o.intro && <p className="mb-3" style={{ fontSize: '.875rem', fontWeight: 600, color: 'rgba(255,255,255,.9)' }}>{o.intro}</p>}
@@ -256,15 +264,19 @@ export default function Offres() {
         <SectionHeading center dark
           eyebrow="Nos offres"
           title={<>Une offre pour <em className="italic pm-gradient-text">chaque laboratoire.</em></>}
-          lead="Prix affichés, sans surprise. Installation, formation et support inclus."
+          lead={AFFICHER_PRIX
+            ? 'Prix affichés, sans surprise. Installation, formation et support inclus.'
+            : 'Installation, formation et support inclus. Tarifs communiqués sur demande.'}
           className="mb-12 md:mb-14"
         />
 
         <BandeauPilote/>
 
-        <div className="mt-10 mb-12">
-          <Interrupteur annuel={annuel} setAnnuel={setAnnuel}/>
-        </div>
+        {AFFICHER_PRIX ? (
+          <div className="mt-10 mb-12">
+            <Interrupteur annuel={annuel} setAnnuel={setAnnuel}/>
+          </div>
+        ) : <div className="mt-12"/>}
 
         <Stagger className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-5 items-stretch">
           {OFFRES.map((o) => <Carte key={o.id} o={o} annuel={annuel}/>)}
